@@ -1,9 +1,10 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// Access your API key as an environment variable (see "Set up your API key" above)
-const genAI = new GoogleGenerativeAI(import.meta.env.VITE_API_KEY);
+const KEY = import.meta.env.VITE_API_KEY
+console.log(KEY)
+const genAI = new GoogleGenerativeAI(`${KEY}`);
 
-export const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash"});
+export const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash"});
 export const sendMessage = async (prompt) => {
     if (!prompt || prompt.trim() === "") {
       throw new Error("Prompt cannot be empty");
